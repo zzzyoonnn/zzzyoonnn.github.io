@@ -85,3 +85,98 @@ $(function () {
 
   updateButtons(getSavedLanguage())
 })()
+
+;(function () {
+  'use strict'
+
+  var browser = document.querySelector('[data-category-browser]')
+  if (!browser) return
+
+  var filters = browser.querySelector('[data-category-filters]')
+  var cards = Array.prototype.slice.call(browser.querySelectorAll('[data-post-card]'))
+  var resultCount = browser.querySelector('[data-result-count]')
+  var resultLabel = browser.querySelector('[data-result-label]')
+  var categories = {}
+  var preferredOrder = ['architecture', 'fintech', 'n+1', 'etc', 'uncategorized']
+
+  cards.forEach(function (card) {
+    var category = card.getAttribute('data-category')
+    var label = card.getAttribute('data-category-label') || category
+
+    if (!categories[category]) {
+      categories[category] = { label: label, count: 0 }
+    }
+
+    categories[category].count += 1
+  })
+
+  Object.keys(categories).sort(function (first, second) {
+    var firstIndex = preferredOrder.indexOf(first)
+    var secondIndex = preferredOrder.indexOf(second)
+
+    if (firstIndex === -1 && secondIndex === -1) {
+      return categories[first].label.localeCompare(categories[second].label)
+    }
+    if (firstIndex === -1) return 1
+    if (secondIndex === -1) return -1
+    return firstIndex - secondIndex
+  }).forEach(function (category) {
+    var button = document.createElement('button')
+    var label = document.createElement('span')
+    var count = document.createElement('span')
+
+    button.className = 'post-browser__filter'
+    button.type = 'button'
+    button.setAttribute('data-category-filter', category)
+    button.setAttribute('aria-pressed', 'false')
+
+    label.textContent = categories[category].label
+    count.className = 'post-browser__filter-count'
+    count.textContent = categories[category].count
+
+    button.appendChild(label)
+    button.appendChild(count)
+    filters.appendChild(button)
+  })
+
+  function filterPosts (category, updateUrl) {
+    var visibleCount = 0
+    var label = '전체 글'
+
+    cards.forEach(function (card) {
+      var isVisible = category === 'all' || card.getAttribute('data-category') === category
+      card.hidden = !isVisible
+      if (isVisible) visibleCount += 1
+    })
+
+    browser.querySelectorAll('[data-category-filter]').forEach(function (button) {
+      var isActive = button.getAttribute('data-category-filter') === category
+      button.classList.toggle('is-active', isActive)
+      button.setAttribute('aria-pressed', String(isActive))
+    })
+
+    if (category !== 'all' && categories[category]) label = categories[category].label
+    if (resultCount) resultCount.textContent = visibleCount
+    if (resultLabel) resultLabel.textContent = label
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = category === 'all' ? window.location.pathname + window.location.search : '#category=' + encodeURIComponent(category)
+      window.history.replaceState(null, '', url)
+    }
+  }
+
+  filters.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-category-filter]')
+    if (!button) return
+    filterPosts(button.getAttribute('data-category-filter'), true)
+  })
+
+  var initialCategory = 'all'
+  var hashMatch = window.location.hash.match(/^#category=(.+)$/)
+  if (hashMatch) {
+    var requestedCategory = decodeURIComponent(hashMatch[1])
+    if (categories[requestedCategory]) initialCategory = requestedCategory
+  }
+
+  filterPosts(initialCategory, false)
+})()

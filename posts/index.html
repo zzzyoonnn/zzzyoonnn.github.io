@@ -1,48 +1,84 @@
 ---
 layout: page
 title: Posts
+description: Choose a topic that interests you.
+description_notranslate: true
 background: '/img/bg-post.jpg'
+wide: true
 ---
 
-{% for post in paginator.posts %}
+<section class="post-browser" data-category-browser>
+  <div class="post-browser__menu">
+    <div class="post-browser__intro">
+      <div>
+        <p class="post-browser__eyebrow">Explore topics</p>
+        <h2>기술 주제별로 살펴보세요</h2>
+        <p>관심 있는 카테고리를 선택하세요.</p>
+      </div>
+      <div class="post-browser__total" aria-label="전체 글 수">
+        <strong>{{ site.posts | size }}</strong>
+        <span>개의 글</span>
+      </div>
+    </div>
 
-<article class="post-preview">
-  <a href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
-    <h2 class="post-title">{{ post.title }}</h2>
-    {% if post.subtitle %}
-    <h3 class="post-subtitle">{{ post.subtitle }}</h3>
-    {% else %}
-    <h3 class="post-subtitle">{{ post.excerpt | strip_html | truncatewords: 15 }}</h3>
-    {% endif %}
-  </a>
-  <p class="post-meta">Posted by
-    {% if post.author %}
-    {{ post.author }}
-    {% else %}
-    {{ site.author }}
-    {% endif %}
-    on {{ post.date | date: '%B %d, %Y' }} &middot; {% include read_time.html content=post.content %}
-  </p>
-</article>
+    <div class="post-browser__filters" data-category-filters role="group" aria-label="글 카테고리 필터">
+      <button class="post-browser__filter is-active" type="button" data-category-filter="all" aria-pressed="true">
+        <span>전체</span>
+        <span class="post-browser__filter-count">{{ site.posts | size }}</span>
+      </button>
+    </div>
+  </div>
 
-<hr>
+  <div class="post-browser__result-row">
+    <h2>Latest writings</h2>
+    <p class="post-browser__result" aria-live="polite">
+      <span data-result-label>전체 글</span>
+      <strong data-result-count>{{ site.posts | size }}</strong>
+      <span>개</span>
+    </p>
+  </div>
 
-{% endfor %}
+  <div class="post-grid" data-post-list>
+    {% for post in site.posts %}
+      {% assign category_parts = post.path | split: '/' %}
+      {% if category_parts.size > 2 %}
+        {% assign post_category = category_parts[1] %}
+      {% else %}
+        {% assign post_category = 'uncategorized' %}
+      {% endif %}
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
+      {% assign category_label = post_category | replace: '-', ' ' | capitalize %}
+      {% case post_category %}
+        {% when 'architecture' %}{% assign category_label = 'Architecture' %}
+        {% when 'fintech' %}{% assign category_label = 'Fintech' %}
+        {% when 'n+1' %}{% assign category_label = 'N+1' %}
+        {% when 'etc' %}{% assign category_label = 'Etc' %}
+        {% when 'uncategorized' %}{% assign category_label = '기타' %}
+      {% endcase %}
 
-<div class="clearfix">
-
-  {% if paginator.previous_page %}
-  <a class="btn btn-primary float-left" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr;
-    Newer<span class="d-none d-md-inline"> Posts</span></a>
-  {% endif %}
-
-  {% if paginator.next_page %}
-  <a class="btn btn-primary float-right" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older<span class="d-none d-md-inline"> Posts</span> &rarr;</a>
-  {% endif %}
-
-</div>
-
-{% endif %}
+      <article class="post-card" data-post-card data-category="{{ post_category | escape }}" data-category-label="{{ category_label | escape }}">
+        <a class="post-card__link" href="{{ post.url | prepend: site.baseurl | replace: '//', '/' }}">
+          <div class="post-card__image{% unless post.background %} post-card__image--empty{% endunless %}"{% if post.background %} style="background-image: linear-gradient(180deg, rgba(14, 28, 39, 0.02), rgba(14, 28, 39, 0.28)), url('{{ post.background | prepend: site.baseurl | replace: '//', '/' }}');"{% endif %}>
+            <span class="post-card__category">{{ category_label }}</span>
+          </div>
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+              <span aria-hidden="true">·</span>
+              {% include read_time.html content=post.content %}
+            </div>
+            <h3>{{ post.title }}</h3>
+            <p>
+              {% if post.subtitle %}
+                {{ post.subtitle }}
+              {% else %}
+                {{ post.excerpt | strip_html | truncatewords: 18 }}
+              {% endif %}
+            </p>
+            <span class="post-card__read-more">글 읽기</span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
