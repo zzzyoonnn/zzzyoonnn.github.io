@@ -357,10 +357,13 @@ ReBAC에서는 엔티티 간의 관계를 그래프 형태로 표현할 수 있�
 
 #### 주요 내용
 
-- 기존 관리자 역할의 과도한 권한 부여 문제
+- 기존 Member, Admin, Owner 역할의 한계
 - Permission, Role, Entity를 기반으로 한 권한 관리
-- 세분화된 관리자 권한 위임
+- 조직 및 워크스페이스 단위의 권한 부여
 - 최소 권한 원칙을 고려한 역할 설계
+- 클라이언트 UI 권한과 서버 권한 검증의 분리
+
+![Slack - RBAC](/img/posts/security/authorization-models/slack.webp)
 
 **참고 자료:** [Role Management at Slack](https://slack.engineering/role-management-at-slack/)
 
@@ -377,6 +380,8 @@ ReBAC에서는 엔티티 간의 관계를 그래프 형태로 표현할 수 있�
 - 인가 정책 관리와 평가 체계
 - 세분화된 동적 접근 제어
 
+![Uber - ABAC](/img/posts/security/authorization-models/uber.webp)
+
 **참고 자료:** [Attribute-Based Access Control at Uber](https://www.uber.com/us/en/blog/attribute-based-access-control-at-uber/)
 
 ### Google - ReBAC
@@ -388,10 +393,12 @@ Zanzibar는 사용자와 리소스 간의 관계를 기반으로 권한을 관�
 #### 주요 내용
 
 - 관계 튜플(Relation Tuple)을 활용한 권한 데이터 모델
-- 직접적·간접적 관계를 통한 권한 검증
+- 직접적인 관계와 간접적인 관계 평가
 - 분산 환경에서의 권한 데이터 일관성
 - 캐싱 및 권한 평가 성능 최적화
 - 낮은 응답 지연 시간과 높은 확장성
+
+![Google - ReBAC](/img/posts/security/authorization-models/google.jpeg)
 
 **참고 자료:** [Zanzibar: Google’s Consistent, Global Authorization System](https://www.usenix.org/conference/atc19/presentation/pang)
 
@@ -403,11 +410,13 @@ Google Zanzibar에서 영감을 받은 관계 기반 권한 모델을 활용하�
 
 #### 주요 내용
 
-- 서비스별로 분산된 인가 로직과 데이터의 통합
-- 중앙 집중형 인가 시스템 구축
-- Zanzibar 기반 관계 데이터 모델
+- 프레젠테이션 계층에서 데이터 서비스 계층으로 권한 검증 위치 변경
+- Zanzibar 기반 중앙 집중형 인가 시스템 구축
+- 리소스가 변경될 때 권한 데이터를 기록하여 읽기 비용 감소
 - 서비스 간 인가 정책의 일관성 확보
 - 권한 검증 성능과 확장성
+
+![Airbnb - ReBAC](/img/posts/security/authorization-models/airbnb.png)
 
 **참고 자료:** [Himeji: A Scalable Centralized System for Authorization at Airbnb](https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574)
 
