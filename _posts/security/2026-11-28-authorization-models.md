@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "서비스 규모가 커질수록 권한은 어떻게 관리해야 할까?🤔"
-subtitle: "거래 시점부터 글로벌 시간대까지, Java 시간 타입으로 설계하는 금융 시스템"
+subtitle: "RBAC, ABAC, ReBAC부터 글로벌 기업의 권한 관리 아키텍처까지"
 date: 2026-11-28
 permalink: /posts/2026/11/security/authorization-models
 background: '/img/backgrounds/security/authorization-models.png'
