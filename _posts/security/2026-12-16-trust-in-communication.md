@@ -28,10 +28,10 @@ tags:
    4. 신뢰 관계의 관리: KeyStore와 TrustStore
    5. 결제 기관 간 상호 인증: mTLS
 4. 실제 기업들은 통신 과정에서 어떻게 신뢰를 확보할까?
-   1. Visa | 상호 인증 및 거래 데이터 보호
-   2. Stripe | 인증서 변경에 따른 결제 연동 장애 예방
-   3. Meta | 대규모 서비스 간 신뢰 체계 구축 
-   4. Netflix | 인증서 관리의 중앙화 및 자동화
+   1. Visa - 상호 인증 및 거래 데이터 보호
+   2. Stripe - 인증서 변경에 따른 결제 연동 장애 예방
+   3. Meta - 대규모 서비스 간 신뢰 체계 구축 
+   4. Netflix - 인증서 관리의 중앙화 및 자동화
    5. 기업별 통신 신뢰 확보 전략 비교
 5. 마무리
 
@@ -200,7 +200,7 @@ mTLS에서는 클라이언트와 서버가 각자의 인증서와 개인키를 �
 
 그렇다면 실제 기업들은 이러한 기술을 어떻게 활용하여 통신 상대방을 검증하고 신뢰 관계를 유지하고 있을까요?
 
-### 4.1. Visa | 상호 인증 및 거래 데이터 보호
+### 4.1. Visa - 상호 인증 및 거래 데이터 보호
 
 글로벌 결제 네트워크인 Visa는 금융기관과의 안전한 API 통신을 위해 인증서 기반의 상호 TLS(mTLS)를 활용하고 있습니다.
 
@@ -220,7 +220,7 @@ Visa의 사례에서 주목할 점은 통신 상대방의 신원을 확인하는
 - [Authentication method for VisaNet Connect - Acceptance](https://developer.visa.com/docs/visanet-connect-acceptance/docs-authentication)
 - [Two-Way SSL](https://developer.visa.com/docs/authentication-methods/two-way-ssl)
 
-### 4.2. Stripe | 인증서 변경에 따른 결제 연동 장애 예방
+### 4.2. Stripe - 인증서 변경에 따른 결제 연동 장애 예방
 
 신뢰할 수 있는 통신 환경을 구축했다면 다음으로 고려해야 할 것은 신뢰 관계를 어떻게 지속적으로 유지할 것인가입니다.
 
@@ -243,7 +243,7 @@ Stripe의 사례는 **신뢰 관계를 구축하는 것만큼 변화하는 인�
 
 - [Avoiding disruption from ongoing TLS certificate changes](https://support.stripe.com/questions/avoiding-disruption-from-ongoing-tls-certificate-changes?locale=en-GB)
 
-### 4.3. Meta | 대규모 서비스 간 신뢰 체계 구축
+### 4.3. Meta - 대규모 서비스 간 신뢰 체계 구축
 
 기업의 서비스 규모가 커질수록 외부 기관뿐만 아니라 내부 서비스 간의 신뢰 관계를 관리하는 것 역시 중요해집니다.
 
@@ -265,7 +265,7 @@ Meta는 대규모 마이크로서비스 환경에서 내부 서비스 간 통신
 
 - [Building Facebook’s service encryption infrastructure](https://engineering.fb.com/2019/05/29/security/service-encryption/)
 
-### 4.4. Netflix | 인증서 관리의 중앙화 및 자동화
+### 4.4. Netflix - 인증서 관리의 중앙화 및 자동화
 
 Netflix는 **서비스 규모가 증가하면서 복잡해지는 인증서 발급 및 관리 문제를 해결**하기 위해 X.509 인증서 관리 프레임워크인 Lemur를 개발하고 공개했습니다.
 
