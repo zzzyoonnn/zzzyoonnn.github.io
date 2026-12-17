@@ -1,37 +1,38 @@
 ---
 layout: post
 title: "통신 과정에서 신뢰는 어떻게 형성될까? 🤔"
-subtitle: "RBAC, ABAC, ReBAC부터 글로벌 기업의 권한 관리 아키텍처까지"
+subtitle: "TLS, PKI, mTLS부터 글로벌 기업의 인증서 관리 전략까지"
 date: 2026-12-16
-permalink: /posts/2026/11/security/authorization-models
+permalink: /posts/2026/11/security/trust-in-communication
 background: '/img/backgrounds/security/trust-in-communication.webp'
 categories: security
 
 tags:
     - security
-    - Authentication
-    - RBAC
-    - ABAC
-    - ReBAC
+    - Payments
+    - Fintech
+    - TLS
+    - PKI
+    - mTLS
 ---
 
 ### 목차
 
 1. 들어가며
-2. 결제 시스템에서 신뢰가 중요한 이유
-   - 결제 산업의 보안 표준: PCI DSS
-3. 통신 과정에서 신뢰를 확보하는 기술
-   - 안전한 통신을 위한 TLS
-   - 신원을 증명하는 키와 인증서
-   - 신뢰 체계의 형성: PKI
-   - 신뢰 관계의 관리: KeyStore와 TrustStore
-   - 결제 기관 간 상호 인증: mTLS
+2. 결제 시스템에서 신뢰가 중요한 이유 
+   1. 결제 산업의 보안 표준: PCI DSS
+3. 통신 과정에서 신뢰를 확보하는 기술 
+   1. 안전한 통신을 위한 TLS 
+   2. 신원을 증명하는 키와 인증서 
+   3. 신뢰 체계의 형성: PKI
+   4. 신뢰 관계의 관리: KeyStore와 TrustStore
+   5. 결제 기관 간 상호 인증: mTLS
 4. 실제 기업들은 통신 과정에서 어떻게 신뢰를 확보할까?
-   - Visa | 상호 인증 및 거래 데이터 보호
-   - Stripe | 인증서 변경에 따른 결제 연동 장애 예방
-   - Meta | 대규모 서비스 간 신뢰 체계 구축
-   - Netflix | 인증서 관리의 중앙화 및 자동화
-   - 기업별 통신 신뢰 확보 전략 비교
+   1. Visa | 상호 인증 및 거래 데이터 보호
+   2. Stripe | 인증서 변경에 따른 결제 연동 장애 예방
+   3. Meta | 대규모 서비스 간 신뢰 체계 구축 
+   4. Netflix | 인증서 관리의 중앙화 및 자동화
+   5. 기업별 통신 신뢰 확보 전략 비교
 5. 마무리
 
 ---
@@ -303,8 +304,6 @@ Lemur는 다음과 같은 기능을 제공합니다.
 또한 Visa, Stripe, Meta, Netflix의 사례를 통해 기업들이 단순히 통신 구간을 암호화하는 데 그치지 않고, 상호 인증과 인증서 관리 자동화 등을 통해 신뢰 관계를 지속적으로 유지하고 있다는 것을 알 수 있었습니다.
 
 결국 **결제 시스템에서 통신의 신뢰를 확보한다는 것은 통신 상대방을 검증하고 구축된 신뢰 관계를 안정적으로 유지하는 과정**이라고 생각합니다.
-
-신뢰할 수 있는 통신 환경을 구축하는 것은 일회성 보안 설정이 아니라 지속적인 검증과 관리의 과정입니다.
 
 
 ### 참고
