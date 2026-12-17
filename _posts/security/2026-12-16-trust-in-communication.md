@@ -3,7 +3,7 @@ layout: post
 title: "통신 과정에서 신뢰는 어떻게 형성될까? 🤔"
 subtitle: "TLS, PKI, mTLS부터 글로벌 기업의 인증서 관리 전략까지"
 date: 2026-12-16
-permalink: /posts/2026/11/security/trust-in-communication
+permalink: /posts/2026/12/security/trust-in-communication
 background: '/img/backgrounds/security/trust-in-communication.webp'
 categories: security
 
