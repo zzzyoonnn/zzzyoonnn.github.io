@@ -2,18 +2,19 @@
 layout: post
 title: "시스템의 신뢰를 어떻게 확인할 수 있을까? 🤔"
 subtitle: "5G 통신 품질부터 글로벌 금융기업의 시스템 신뢰성 확보 전략까지"
-date: 2026-12-16
+date: 2026-12-27
 permalink: /posts/2026/12/reliability/from-signals-to-transactions
-background: '/img/backgrounds/reliability/from-signals-to-transactions'
+background: '/img/backgrounds/reliability/from-signals-to-transactions.jpeg'
 categories: reliability
 
 tags:
-    - security
+    - reliability
     - Payments
     - Fintech
-    - TLS
-    - PKI
-    - mTLS
+    - 5G
+    - Observability
+    - Monitoring
+    - SRE
 ---
 
 ### 목차
