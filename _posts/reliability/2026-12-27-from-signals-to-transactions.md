@@ -62,9 +62,9 @@ tags:
 
 | 구분 | 의미 | 핵심 요구사항 |
 | --- | --- | --- |
-| eMBB | Enhanced Mobile Broadband | 대용량 데이터를 빠르게 전송하는 초고속 통신 |
-| mMTC | Massive Machine Type Communications | 많은 기기를 동시에 연결하는 대규모 사물 통신 |
-| URLLC | Ultra-Reliable and Low-Latency Communications | 높은 전송 성공률과 짧은 지연을 함께 요구하는 초고신뢰·저지연 통신 |
+| eMBB | Enhanced Mobile Broadband | 초고속 통신 |
+| mMTC | Massive Machine Type Communications | 대규모 사물 통신 |
+| URLLC | Ultra-Reliable and Low-Latency Communications | 초고신뢰·저지연 통신 |
 
 특히 URLLC는 다음과 같은 특징을 가집니다.
 
