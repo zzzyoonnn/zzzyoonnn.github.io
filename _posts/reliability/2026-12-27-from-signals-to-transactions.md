@@ -33,10 +33,10 @@ tags:
    - 관측 가능성(Observability)
    - Monitoring과 Observability의 차이 
 6. 글로벌 금융기업은 어떻게 시스템의 신뢰성을 확보할까? 
-   - PayPal | 네트워크 경로 최적화를 통한 결제 서비스의 가용성 향상 
-   - Monzo | 서비스 간 통신 병목을 찾아 응답 지연 개선 
-   - Stripe | 거래 유형별 이상 탐지를 통한 결제 실패 조기 발견 
-   - Adyen | 결제 장애 대응과 인프라 복원력 강화 
+   - PayPal - 네트워크 경로 최적화를 통한 결제 서비스의 가용성 향상 
+   - Monzo - 서비스 간 통신 병목을 찾아 응답 지연 개선 
+   - Stripe - 거래 유형별 이상 탐지를 통한 결제 실패 조기 발견 
+   - Adyen - 결제 장애 대응과 인프라 복원력 강화 
    - 기업별 신뢰성 확보 전략 비교 
 7. 마무리
 
@@ -72,7 +72,7 @@ tags:
 - 초고신뢰성(Ultra-High Reliability): 99.999% 이상의 패킷 전송 성공률
 - 결정적 통신(Deterministic Communication): 예측 가능한 일정한 지연 시간 보장
 
-> 초고신뢰성과 초저지연을 요구하는 통신 시스템에서는 이러한 요구사항이 충족되고 있다는 것을 어떻게 확인할 수 있을까요?
+**초고신뢰성과 초저지연을 요구하는 통신 시스템에서는 이러한 요구사항이 충족되고 있다는 것을 어떻게 확인할 수 있을까요? **
 
 ### 5G 통신 품질을 판단하는 지표
 
@@ -204,7 +204,7 @@ Monitoring을 통해 시스템의 이상 징후를 조기에 발견하고, Obser
 
 글로벌 금융기업들은 이러한 문제를 어떻게 발견하고 대응하며, 시스템의 신뢰성을 확보하고 있을까요?
 
-### PayPal | 네트워크 경로 최적화를 통한 결제 서비스의 가용성 향상
+### PayPal - 네트워크 경로 최적화를 통한 결제 서비스의 가용성 향상
 
 사용자가 결제 화면을 여는 순간부터 네트워크 상태는 서비스 이용에 영향을 미칩니다. 같은 화면에 접속하더라도 요청이 거치는 경로에 따라 응답이 늦어지거나 연결이 간헐적으로 끊길 수 있습니다.
 
@@ -224,9 +224,9 @@ Monitoring을 통해 시스템의 이상 징후를 조기에 발견하고, Obser
 
 #### 참고 자료
 
-- [PayPal: secure payments at the edge | Fastly](https://www.fastly.com/blog/paypal-powering-secure-reliable-digital-payments-at-the-edge)
+- [PayPal: secure payments at the edge l Fastly](https://www.fastly.com/blog/paypal-powering-secure-reliable-digital-payments-at-the-edge)
 
-### Monzo | 서비스 간 통신 병목을 찾아 응답 지연 개선
+### Monzo - 서비스 간 통신 병목을 찾아 응답 지연 개선
 
 결제 요청이 서버에 도착한 뒤에도 여러 내부 서비스를 거쳐야 한다면, 서비스 간 통신이 전체 응답 시간에 미치는 영향도 살펴봐야 합니다.
 
@@ -250,7 +250,7 @@ Monzo는 운영 환경에 Envoy를 배포하는 동안 앱 요청을 처음 받�
 - [How we monitor Monzo](https://monzo.com/blog/2018/07/27/how-we-monitor-monzo)
 - [We deployed Envoy Proxy to make Monzo faster](https://monzo.com/blog/2019/04/03/deploying-envoy-proxy)
 
-### Stripe | 거래 유형별 이상 탐지를 통한 결제 실패 조기 발견
+### Stripe - 거래 유형별 이상 탐지를 통한 결제 실패 조기 발견
 
 서비스의 응답 시간이 안정적이고 전체 결제 성공률이 평소와 비슷하더라도 특정 결제 수단을 이용하는 사용자는 반복적으로 결제에 실패할 수 있습니다.
 
@@ -273,7 +273,7 @@ Stripe가 공개한 이상 탐지 정밀도(Precision)는 90%를 넘었습니다
 
 - [Using ML to detect and respond to performance degradations in slices of Stripe payments](https://stripe.com/blog/using-ml-to-detect-and-respond-to-performance-degradations-in-slices-of-stripe-payments)
 
-### Adyen | 결제 장애 대응과 인프라 복원력 강화
+### Adyen - 결제 장애 대응과 인프라 복원력 강화
 
 장애를 발견한 뒤에는 어떤 서비스까지 영향을 받았는지 파악하고, 각 기능이 정상적으로 회복됐는지 확인해야 합니다.
 
